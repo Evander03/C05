@@ -36,7 +36,7 @@ def randomized_svd(
     S : ndarray
     Vt : ndarray
     """
-        # 检查输入矩阵
+    # 检查输入矩阵
     X = np.asarray(X, dtype=np.float64)
 
     if X.ndim != 2:
@@ -65,7 +65,7 @@ def randomized_svd(
     # 计算随机采样矩阵
     Y = X @ Omega
 
-        # 对采样矩阵进行 QR 分解，获得正交基 Q
+    # 对采样矩阵进行 QR 分解，获得正交基 Q
     Q, _ = np.linalg.qr(Y, mode="reduced")
 
     # 幂迭代：增强较大奇异值方向的影响
@@ -74,7 +74,7 @@ def randomized_svd(
 
         # 每轮幂迭代后重新正交化
         Q, _ = np.linalg.qr(Q, mode="reduced")
-        # 将原矩阵投影到低维正交子空间
+    # 将原矩阵投影到低维正交子空间
     B = Q.T @ X
 
     # 对低维矩阵进行精确 SVD
