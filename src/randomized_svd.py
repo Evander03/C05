@@ -1,3 +1,4 @@
+
 """
 Randomized SVD implementation for C05.
 
@@ -15,12 +16,12 @@ def randomized_svd(
     random_state=17
 ):
     """
-    Randomized SVD.
+    Compute the truncated randomized SVD of a matrix.
 
     Parameters
     ----------
     X : ndarray
-        Input matrix.
+        Input matrix with shape (m, n).
     k : int
         Target rank.
     n_oversamples : int
@@ -28,21 +29,42 @@ def randomized_svd(
     n_iter : int
         Number of power iterations.
     random_state : int
-        Random seed.
+        Random seed for reproducibility.
 
     Returns
     -------
-    U : ndarray
-    S : ndarray
-    Vt : ndarray
+    U : ndarray, shape (m, k)
+    S : ndarray, shape (k,)
+    Vt : ndarray, shape (k, n)
     """
-    # 检查输入矩阵
+
+    # 1. Convert and validate input matrix
     X = np.asarray(X, dtype=np.float64)
 
     if X.ndim != 2:
         raise ValueError("X must be a 2D matrix.")
 
     m, n = X.shape
+
+    if m == 0 or n == 0:
+        raise ValueError("X must not have empty dimensions.")
+
+    if not np.isfinite(X).all():
+        raise ValueError("X must contain only finite values.")
+
+    # 2. Validate parameters
+    if isinstance(k, (bool, np.bool_)) or not isinstance(k, (int, np.integer)):
+        raise TypeError("k must be an integer.")
+
+    if isinstance(n_oversamples, (bool, np.bool_)) or not isinstance(
+        n_oversamples, (int, np.integer)
+    ):
+        raise TypeError("n_oversamples must be an integer.")
+
+    if isinstance(n_iter, (bool, np.bool_)) or not isinstance(
+        n_iter, (int, np.integer)
+    ):
+        raise TypeError("n_iter must be an integer.")
 
     if not 1 <= k <= min(m, n):
         raise ValueError("k must be between 1 and min(X.shape).")
@@ -53,34 +75,34 @@ def randomized_svd(
     if n_iter < 0:
         raise ValueError("n_iter must be non-negative.")
 
-    # 目标采样维度 ell = k + p
+    # 3. Determine sketch dimension
     ell = min(k + n_oversamples, min(m, n))
 
-    # 固定随机种子，保证实验可复现
+    # 4. Generate Gaussian random matrix
     rng = np.random.default_rng(random_state)
-
-    # 生成高斯随机矩阵
     Omega = rng.standard_normal(size=(n, ell))
 
-    # 计算随机采样矩阵
+    # 5. Construct an approximate range of X
     Y = X @ Omega
 
-    # 对采样矩阵进行 QR 分解，获得正交基 Q
+    # Obtain an orthonormal basis
     Q, _ = np.linalg.qr(Y, mode="reduced")
 
-    # 幂迭代：增强较大奇异值方向的影响
+    # 6. Power iterations
+    # Use X @ (X.T @ Q) instead of explicitly forming X @ X.T
     for _ in range(n_iter):
         Q = X @ (X.T @ Q)
 
-        # 每轮幂迭代后重新正交化
+        # Re-orthogonalize after each iteration
         Q, _ = np.linalg.qr(Q, mode="reduced")
-    # 将原矩阵投影到低维正交子空间
+
+    # 7. Project X onto the low-dimensional subspace
     B = Q.T @ X
 
-    # 对低维矩阵进行精确 SVD
+    # 8. Compute exact SVD of the small matrix B
     Ub, S, Vt = np.linalg.svd(B, full_matrices=False)
 
-    # 取前 k 个奇异值及对应奇异向量
+    # 9. Recover the leading k singular components
     U = Q @ Ub[:, :k]
     S = S[:k]
     Vt = Vt[:k, :]
