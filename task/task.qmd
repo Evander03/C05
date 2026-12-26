@@ -1,0 +1,139 @@
+---
+title: "只看矩阵的 15 个随机方向，能逼近前 10 层吗？"
+subtitle: "C05 · 算法实践"
+lang: zh-CN
+toc: true
+toc-title: "目录"
+toc-depth: 2
+format:
+  html:
+    embed-resources: true
+    html-math-method: mathml
+    theme: default
+    code-copy: true
+  pdf:
+    pdf-engine: xelatex
+    papersize: a4
+    geometry: margin=23mm
+    fontsize: 11pt
+    colorlinks: true
+    include-in-header:
+      text: |
+        \usepackage{fontspec}
+        \IfFontExistsTF{Noto Serif CJK SC}{
+          \setmainfont{Noto Serif CJK SC}
+          \setsansfont{Noto Sans CJK SC}
+          \setmonofont{Noto Sans Mono CJK SC}
+        }{
+          \IfFontExistsTF{Microsoft YaHei}{
+            \setmainfont{Microsoft YaHei}
+            \setsansfont{Microsoft YaHei}
+            \setmonofont{Microsoft YaHei}
+          }{
+            \IfFontExistsTF{PingFang SC}{
+              \setmainfont{PingFang SC}\setsansfont{PingFang SC}\setmonofont{PingFang SC}
+            }{
+              \setmainfont{FandolSong-Regular.otf}[BoldFont=FandolSong-Bold.otf]
+              \setsansfont{FandolHei-Regular.otf}\setmonofont{FandolFang-Regular.otf}
+            }
+          }
+        }
+        \XeTeXlinebreaklocale "zh"
+        \XeTeXlinebreakskip=0pt plus 1pt
+        \setlength{\emergencystretch}{3em}
+        \linespread{1.18}
+---
+
+# 从这里开始
+
+先写下一个你愿意检验的判断，然后完整解压，在 Jupyter 中打开 `lab.ipynb`。第一个代码格中的 `extra` 先保持 `None`。运行至第 3 节核对首轮结果，再从头运行完整实验。修改前先另存文件。遇到缺少库的问题，在本目录终端中运行以下两行。
+
+```bash
+python -m pip install -r requirements.txt
+python -m jupyterlab
+```
+
+数据文件 `data.npz` 与 Notebook 同层。`preview.csv` 仅为 X 左上角的预览。完整复现无需重新生成数据。若需重建，可在副本目录运行 `python make_data.py`。请在 `evidence.csv` 中保留证据，修改 `paper.qmd` 完成论文。
+
+## C05　只看矩阵的 15 个随机方向，能逼近前 10 层吗？
+
+**算法实践 · 进阶探索 · 约 10–12 小时**
+
+随机 SVD 与幂迭代。多扫一次矩阵，能换回多少精度？
+
+### 研究设计
+
+- **数据**　模拟数据，可控谱矩阵。180×240 的模拟矩阵，由正交基和 120 个按 j 的 −0.65 次方下降的奇异值构造。目标秩 10，过采样 5。
+- **比较对象**　A 为随机 SVD，B 为精确截断。记录相对 Frobenius 误差。
+- **自变量**　幂迭代次数。先跑 0、1、3，再自行选取 2 或 4 中的一档。说明选择理由。
+- **必须交出的证据**　实现不显式构造 $XX^\top$ 的乘法。对照同一秩的最优误差，给出乘法次序、矩阵形状和读入代价。
+
+课程自制模拟数据 · 生成规则见 单题包的 `make_data.py` 或总实验册的 `prepare_data` 函数，固定随机源 1701（确定性图案无需抽样）。没有采集个人、游戏、平台或市场记录。论文中必须使用“模拟”一词，避免将模拟比例写成现实发生率。
+
+### 实验指导
+
+1. 先写下预测。把幂迭代次数从 0 改到 3，你认为 A 与 B 的差距会怎样变化？
+2. 比较种子 17、29、43 的结果。在同一轮内比较两条路线，再看三轮均值和样本标准差。
+3. 用明细表核对第一轮。列 a、b、c 依次表示误差比,正交性误差,主乘法次数。先算 $X^\top Q$，再左乘 X。每轮正交化。若随机算法明显优于精确截断，先核查分母和秩。
+4. 新增一档后，主结果表应有 12 行。把最出乎意料的一行写进结果段。在 student 函数中完成代码并补充边界测试。
+
+**纸笔练习**　X 是 180×240，Q 是 180×15，先算 $X^\top Q$ 会产生多大的表？
+
+**核对思路**　240×15，一共 3600 个数。先算 $XX^\top$ 会产生 180×180，也就是 32400 个数。两种次序的最终形状一致。
+
+**答辩自检**　幂迭代是怎样放大大奇异值的优势的？
+
+**选做**　减少过采样到 0，再与原设置比较。
+
+### 从证据到论文
+
+替换 student 函数的 return None，附伪代码、一个有预期值的单元测试、库或精确解对照，以及时间和空间代价。
+
+**正文路线**　输入输出与目标 → 伪代码与关键实现 → 单元测试 → 对照实验与代价 → 失败排查。
+
+**专属评分**　核心实现 10 分，单元测试与对照 9 分，复杂度和资源口径 6 分。
+
+### 参考文献与阅读任务
+
+至少 2 项，其中一项解释算法原理。另记实际使用的库版本。 以下为阅读入口。请记录实际读过的章节、图号或页码。
+
+1. [Halko, Martinsson & Tropp (2011). Finding Structure with Randomness: Probabilistic Algorithms for Constructing Approximate Matrix Decompositions. SIAM Review.](https://doi.org/10.1137/090771806)
+
+   读随机值域搜索、过采样与幂迭代伪代码。
+
+2. [Eckart & Young (1936). The approximation of one matrix by another of lower rank. Psychometrika.](https://doi.org/10.1007/BF02288367)
+
+   指出给定秩与给定噪声水平是两个问题。
+
+3. [Martinsson & Tropp (2020). Randomized numerical linear algebra: Foundations and algorithms. Acta Numerica.](https://doi.org/10.1017/S0962492920000021)
+
+   找矩阵乘法次数与通信成本的讨论。
+
+## 三次检查与提交
+
+1. **第 7 天**　提交题号、一句预测、一句理由和第一对结果。
+2. **第 14 天**　增加自选设置，提交一张图、一份证据表草稿和一个未解释的问题。
+3. **第 21 天**　提交题号与学号命名的 ZIP。内含论文 PDF、保存运行结果的 Notebook、数据、输出目录、证据表及新增代码，并准备 90 秒说明。具体日期以教师公告为准。
+
+建议正文 2000–3500 个汉字，综述可至 4000 字。至少有一张图、一张表和一个限制。图注写清 A、B、横纵轴和单位。不要把三次重复当作三个独立总体，也不要从模拟数据推断真实平台、临床或市场效果。
+
+**复现清单**　`results.csv` 是逐轮结果，`summary.csv` 是汇总表，`detail.csv` 可追溯第二份证据，`compare.png` 是比较图，`protocol.json` 记录参数、版本与个人判断。论文中至少追溯一个数到原始记录。重跑会更新同题的输出，请先备份需要保留的版本。
+
+**AI 使用说明**　可用 AI 解释报错、检查逻辑。预测、运行、判断与引文核对应由本人完成。文末列出工具、用途及一条亲自验证或否决的建议，未使用请写明。
+
+## 百分制评价
+
+| 项目 | 分值 | 核验重点 |
+| --- | --- | --- |
+| 问题与预测 | 10 | 能指出比较对象、改变的量和预测理由。 |
+| 数据与实验设计 | 20 | 解释行列、来源与划分，保证两路线可比，指出一个风险。 |
+| 本类型核心证据 | 25 | 按所选类别的分项给分。 |
+| 结果与解释 | 20 | 有单位和分母，给出配对数值、波动与反例，解释图表。 |
+| 可复现与核验 | 15 | 能从头运行，留下自选值和输出，关键数字可追溯。 |
+| 写作、引用与说明 | 10 | 论证清晰，文献可定位，披露工具使用并能解释自己的工作。 |
+
+各题共享以上框架，其中 25 分按题型分别评定。进阶题和选做项不自动加分。
+
+
+
+本题专属 25 分的分配见前文。题型的最低阅读要求与专属证据必须同时满足。

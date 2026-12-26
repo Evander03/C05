@@ -1,0 +1,133 @@
+---
+title: "随机 SVD 与幂迭代"
+subtitle: "C05 · 算法实践 · 姓名、学号、班级"
+lang: zh-CN
+toc: false
+toc-title: "目录"
+toc-depth: 2
+format:
+  html:
+    embed-resources: true
+    html-math-method: mathml
+    theme: default
+    code-copy: true
+  pdf:
+    pdf-engine: xelatex
+    papersize: a4
+    geometry: margin=23mm
+    fontsize: 11pt
+    colorlinks: true
+    include-in-header:
+      text: |
+        \usepackage{fontspec}
+        \IfFontExistsTF{Noto Serif CJK SC}{
+          \setmainfont{Noto Serif CJK SC}
+          \setsansfont{Noto Sans CJK SC}
+          \setmonofont{Noto Sans Mono CJK SC}
+        }{
+          \IfFontExistsTF{Microsoft YaHei}{
+            \setmainfont{Microsoft YaHei}
+            \setsansfont{Microsoft YaHei}
+            \setmonofont{Microsoft YaHei}
+          }{
+            \IfFontExistsTF{PingFang SC}{
+              \setmainfont{PingFang SC}\setsansfont{PingFang SC}\setmonofont{PingFang SC}
+            }{
+              \setmainfont{FandolSong-Regular.otf}[BoldFont=FandolSong-Bold.otf]
+              \setsansfont{FandolHei-Regular.otf}\setmonofont{FandolFang-Regular.otf}
+            }
+          }
+        }
+        \XeTeXlinebreaklocale "zh"
+        \XeTeXlinebreakskip=0pt plus 1pt
+        \setlength{\emergencystretch}{3em}
+        \linespread{1.18}
+---
+
+> 写作提示　替换题名和身份信息，填完正文后删掉所有提示段落。若图表尚未生成，本模板仍可直接渲染。
+
+## 摘要与关键词
+
+> 最后填写。150–250 字，说明问题、证据、关键数值与边界。另列 3–5 个关键词。
+
+［在这里填写］
+
+## 1　问题与预测
+
+> 多扫一次矩阵，能换回多少精度？ 用生活语言解释它为什么有意思。写下实验前的预测和理由，定义至少一个可以改变你想法的结果。
+
+［在这里填写］
+
+## 2　输入输出与目标
+
+> 至少 2 项，其中一项解释算法原理。另记实际使用的库版本。 说明符号、对象和数据来源。把“可控谱矩阵”的一行、一列或一个观测单位说清。
+
+［在这里填写］
+
+## 3　伪代码与关键实现
+
+> 写输入、输出、形状、循环和停止条件。标注亲自实现的函数和主要运算代价。
+
+［在这里填写］
+
+## 4　单元测试
+
+> 报告边界样例的预期与实测。说明容许误差，以及怎样排查第一处不一致。 实现不显式构造 $XX^\top$ 的乘法。对照同一秩的最优误差，给出乘法次序、矩阵形状和读入代价。
+
+［在这里填写］
+
+## 5　对照实验与代价
+
+> 比较随机 SVD与精确截断。自选的幂迭代次数是多少，为什么？报告相对 Frobenius 误差的均值、标准差、一个配对结果和一个异常细节。图与表各至少一件。
+
+［在这里填写］
+
+## 图 1　图题与解读
+
+> 说明横纵轴、单位、A/B 含义和三轮的含义。用两个具体数字描述最值得注意的差异。
+
+［在这里填写］
+
+运行实验后，将下一行代码移出代码围栏即可插入本题图。若使用总 Notebook，请先复制对应的 output 文件夹。
+
+```markdown
+![请补充变量、分组和单位](output/compare.png)
+```
+
+## 表 1　结果和证据
+
+> 插入或录入有列名的数据表。设置、两组结果、分母或波动、证据出处要齐全。可另附 `evidence.csv` 的填写版。
+
+［在这里填写］
+
+| 幂迭代次数 | A 的均值及波动 | B 的均值及波动 | 核验记录 |
+| --- | --- | --- | --- |
+| 0 | … | … | … |
+| 1 | … | … | … |
+| 3 | … | … | … |
+| 自选 | … | … | … |
+
+## 6　失败排查
+
+> 幂迭代是怎样放大大奇异值的优势的？ 说明一种替代解释，指出本题最可能误导人的环节和补做什么才能区分。
+
+［在这里填写］
+
+## 7　结论
+
+> 用三句话回答开头的问题，依次写观察、解释、边界。避免把相关写成因果，模拟结果仅对设定情形成立。
+
+［在这里填写］
+
+## 参考文献
+
+> 按正文引用顺序列出实际阅读的来源，含作者、年份、标题、期刊或会议、DOI 或网址。正文用 [1] 等对应，数据来源另列。
+
+［在这里填写］
+
+## 附录　复现与工具说明
+
+> 填写 Python 与库版本、数据文件、设置、随机种子、运行顺序、证据表位置。列出 AI 工具、用途、采纳或否决的一条建议及核验依据，未使用则写明。
+
+［在这里填写］
+
