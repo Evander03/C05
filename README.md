@@ -4,7 +4,7 @@
 
 ## 成员与分工
 
-- 成员 A（组长，Evander Zhang）：随机 SVD 核心实现、幂迭代/QR、乘法顺序与复杂度、单元测试、论文统稿与 Slides 整合（见 `CONTRIBUTIONS.md`）
+- 成员 A（组长，章泽龙）：随机 SVD 核心实现、幂迭代/QR、乘法顺序与复杂度、单元测试、论文统稿与 Slides 整合（见 `CONTRIBUTIONS.md`）
 - 成员 B（王文杰）：精确截断 SVD 基准、数据核查、12 轮实验与统计、证据表、实验 Slides
 
 ## 主要交付物

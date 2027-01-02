@@ -1,7 +1,7 @@
 # C05 成员 A 合并接入与最终统稿核验记录
 
 > 分支：`member-a`（基于 `main` `2fad113`）  
-> 负责人：成员 A（组长，Evander Zhang）  
+> 负责人：成员 A（组长，章泽龙）  
 > 对应分工：A1 项目管理/审查/最终统稿、A2 随机 SVD 核心、A3 算法测试与代价、A4 论文与 Slides
 
 ---
@@ -76,7 +76,7 @@ OK
 ## 5. 论文统稿（A4）
 
 - `paper/paper.qmd`：整合 `paper/member_b_sections.md` 的实验内容（未修改 B 原始草稿），补写 A 负责的题名/身份、摘要与关键词统稿、1 算法侧预测、2 输入输出与目标、3 伪代码与关键实现（含乘法顺序/形状/复杂度/读入代价）、4 算法单元测试、5 计算代价、6 算法失败排查、7 结论统稿、参考文献与附录复现/AI 披露。
-- 统计（只计正文 qmd）：正文（摘要至结论，含图表说明）约 **3452 个汉字**；全文含参考文献与附录约 **3931 个汉字**；无“［在这里填写］”模板占位符；1 张图（`../output/compare.png`，相对路径存在）、1 张表（4 档 12 轮 + 核验记录）、3 项 DOI 可定位参考文献；明确说明数据为模拟数据、3 种子非 3 个独立总体。
+- 统计（只计正文 qmd）：正文（摘要至结论，含图表说明）约 **3452 个汉字**；全文含参考文献与附录约 **3991 个汉字**；无“［在这里填写］”模板占位符；1 张图（`../output/compare.png`，相对路径存在）、1 张表（4 档 12 轮 + 核验记录）、3 项 DOI 可定位参考文献；明确说明数据为模拟数据、3 种子非 3 个独立总体。
 - 渲染：本机无 quarto / xelatex；使用 `docs/build_paper_preview.py`（pandoc 3.8 + Edge/Chrome 无头打印）生成 `paper/paper.html`（图片内嵌 base64、MathML）与 `paper/paper.pdf`（8 页、含 1 张内嵌图），并逐页检查图 1 与表 1 正常显示。论文 qmd 中图片路径 `../output/compare.png` 相对 `paper/` 目录校验存在。
 
 ---
@@ -94,6 +94,7 @@ OK
 
 - 干净复现命令：`python -B -m src.check_data_baseline` → `python -B -m src.run_member_b_experiments` → `python -B -m unittest discover -s tests -p "test_*.py" -v` → `python -m jupyter nbconvert --to notebook --execute lab.ipynb --inplace` → `python run_lab.py`。
 - 未改动：`data.npz`（SHA-256 未变）、`task/*`、`make_data.py`。
-- 身份信息：成员 A（组长）Evander Zhang，学号 `302024562045`，班级 `大数据2401`，已写入 `paper/paper.qmd` 副标题并重新生成 `paper/paper.html`、`paper/paper.pdf` 与幻灯片。
+- 身份信息：成员 A（组长）章泽龙，学号 `302024562045`，班级 `大数据2401`，已写入 `paper/paper.qmd` 副标题并重新生成 `paper/paper.html`、`paper/paper.pdf` 与幻灯片。
 - 待办：最终提交 ZIP 按“题号+学号”命名为 `C05_302024562045.zip`；按学生要求暂未生成，待最终提交前按 README 复现清单与本节内容打包。
 - 提醒成员 B：`docs/checkpoint/week1_experiment_summary.md` 中“待 `member-a` 合并”已由 A 补记合并完成；B 的个人贡献草稿中“第二周提交待补齐”可在最终提交前按 git log 复核。
+- PR #7（成员 B 最终交叉审查，merge `bf39501`）已由 A 审阅合并；其报告 `docs/checkpoint/b_final_cross_review.md` 中 P0（`paper/paper.qmd` 第 37 行 XeLaTeX 笔误 `FandolFang-Regular.otf]` → `}`）已修复，`paper/paper.html`/`paper.pdf` 已重渲染；B 列的贡献记录已按 PR #7 复核更新，AI 披露已补充成员 B 侧记录；成员 B 学号/班级待 B 提供后由 A 统一补入。
