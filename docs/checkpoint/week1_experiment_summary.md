@@ -12,7 +12,7 @@
 - **输入数据**：仓库根目录官方 `data.npz`（`180×240`，SHA-256 `e19f2213...52e6e25`，未改动）。
 - **实验设置**：目标秩 $k=10$，过采样 $p=5$（随机方向 $\ell=15$），随机种子 `17, 29, 43`，幂迭代次数 `0, 1, 2, 3`（在默认 `[0, 1, 3]` 上自选 **`extra = 2`**），共 **`4 × 3 = 12` 次正式运行**。
 - **自选档 `extra = 2` 的选择理由**：默认档 `v=1` 时三轮误差比仍在 `1.0085–1.0218`（两轮超额仍大于 1%），而 `v=3` 已高度饱和至 `1.0002–1.0006`（超额 < 0.07%）；补充 **`v=2`** 恰好填补从 `v=1` 到 `v=3` 的关键过渡拐点，清楚刻画“何时跨过 0.3% 超额并呈现边际收益递减”，相比 `extra = 4`（已完全饱和区）信息量更大。
-- **算法口径一致性**：已将本次 12 组输出与 `origin/member-a:src/randomized_svd.py` 及教师 `run_lab.py`（填入 `student(X, Q) = X @ (X.T @ Q)`）逐条比对，**全部 12 行误差绝对差均为 `0.00e+00`（比特级一致）**；待 `member-a` 合并进 `main` 后，`src/run_member_b_experiments.py` 会自动调用并在线断言一致性。
+- **算法口径一致性**：已将本次 12 组输出与 `origin/member-a:src/randomized_svd.py` 及教师 `run_lab.py`（填入 `student(X, Q) = X @ (X.T @ Q)`）逐条比对，**全部 12 行误差绝对差均为 `0.00e+00`（比特级一致）**；待 `member-a` 合并进 `main` 后，`src/run_member_b_experiments.py` 会自动调用并在线断言一致性。**（A 统稿补记：`member-a` 已通过 PR #3 / `2fad113` 合并进 `main`；合并后 A 已在本机重跑 `python -B -m src.run_member_b_experiments`，确认自动调用 `src.randomized_svd.randomized_svd`、12 组在线断言通过，`results.csv`、`summary.csv`、`detail.csv` 与本记录逐字节一致，详见 `docs/checkpoint/a_integration_verification.md`。）**
 
 ---
 
