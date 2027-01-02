@@ -94,7 +94,7 @@ OK
 
 - 干净复现命令：`python -B -m src.check_data_baseline` → `python -B -m src.run_member_b_experiments` → `python -B -m unittest discover -s tests -p "test_*.py" -v` → `python -m jupyter nbconvert --to notebook --execute lab.ipynb --inplace` → `python run_lab.py`。
 - 未改动：`data.npz`（SHA-256 未变）、`task/*`、`make_data.py`。
-- 身份信息：成员 A（组长）章泽龙，学号 `302024562045`，班级 `大数据2401`，已写入 `paper/paper.qmd` 副标题并重新生成 `paper/paper.html`、`paper/paper.pdf` 与幻灯片。
+- 身份信息：成员 A（组长）章泽龙，学号 `302024562045`，班级 `大数据2401`；成员 B 王文杰，学号 `302024562021`，班级 `大数据2401`；已写入 `paper/paper.qmd` 副标题并重新生成 `paper/paper.html`、`paper/paper.pdf`。
 - 待办：最终提交 ZIP 按“题号+学号”命名为 `C05_302024562045.zip`；按学生要求暂未生成，待最终提交前按 README 复现清单与本节内容打包。
 - 提醒成员 B：`docs/checkpoint/week1_experiment_summary.md` 中“待 `member-a` 合并”已由 A 补记合并完成；B 的个人贡献草稿中“第二周提交待补齐”可在最终提交前按 git log 复核。
-- PR #7（成员 B 最终交叉审查，merge `bf39501`）已由 A 审阅合并；其报告 `docs/checkpoint/b_final_cross_review.md` 中 P0（`paper/paper.qmd` 第 37 行 XeLaTeX 笔误 `FandolFang-Regular.otf]` → `}`）已修复，`paper/paper.html`/`paper.pdf` 已重渲染；B 列的贡献记录已按 PR #7 复核更新，AI 披露已补充成员 B 侧记录；成员 B 学号/班级待 B 提供后由 A 统一补入。
+- PR #7（成员 B 最终交叉审查，merge `bf39501`）已由 A 审阅合并；其报告 `docs/checkpoint/b_final_cross_review.md` 中 P0（`paper/paper.qmd` 第 37 行 XeLaTeX 笔误 `FandolFang-Regular.otf]` → `}`）已修复，`paper/paper.html`/`paper.pdf` 已重渲染；B 列的贡献记录已按 PR #7 复核更新，AI 披露已补充成员 B 侧记录；成员 B 学号/班级已按 B 提供的信息补入论文副标题与 README。
