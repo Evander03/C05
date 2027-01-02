@@ -1,7 +1,8 @@
 # C05 答辩 90 秒说明稿与成员 B 实验问答准备
 
 > **配套材料**：
-> - 实验部分 Slides：`docs/slides/C05_Member_B_Experiments.pptx`（6 页原生可编辑，供并入小组统一 Slides）
+> - 最终统一答辩稿：`docs/slides/C05_Final_Presentation.pptx` / `.pdf`（12 页，含标题页、目录页、致谢页；实验部分对应其中第 7–11 页，参见 `defense_90s_final.md`）
+> - 实验部分分册：`docs/slides/C05_Member_B_Experiments.pptx`（6 页原生可编辑，保留作参考）
 > - 数据与实验溯源：`docs/checkpoint/data_and_baseline_check.md`、`docs/checkpoint/week1_experiment_summary.md`、`evidence.csv`
 
 ---
