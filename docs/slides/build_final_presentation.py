@@ -1,6 +1,12 @@
 # -*- coding: utf-8 -*-
 """
-C05 最终答辩 Slides 统一生成脚本（12 页）。
+C05 最终答辩 Slides 统一生成脚本（12 页，上一版原生 PPTX 生成器，保留作历史参考）。
+
+注意：当前最终答辩稿已改为 HTML 版本，源文件为
+    docs/slides/C05_Final_Presentation.html
+请使用
+    python docs/slides/export_html_deck.py --pdf --pptx
+重新导出 PDF / PPTX；在最终提交前请勿运行本脚本覆盖已导出文件。
 
 输出：
 - docs/slides/assets/a02_power_decay.png   （楷体 / Times New Roman 重绘）
