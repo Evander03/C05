@@ -94,5 +94,6 @@ OK
 
 - 干净复现命令：`python -B -m src.check_data_baseline` → `python -B -m src.run_member_b_experiments` → `python -B -m unittest discover -s tests -p "test_*.py" -v` → `python -m jupyter nbconvert --to notebook --execute lab.ipynb --inplace` → `python run_lab.py`。
 - 未改动：`data.npz`（SHA-256 未变）、`task/*`、`make_data.py`。
-- 待补：论文封面作者信息中的学号、班级（当前为明确占位符 `【待填：学号】`、`【待填：班级】`），提交 ZIP 暂命名 `C05_学号待填.zip`。
+- 身份信息：成员 A（组长）Evander Zhang，学号 `302024562045`，班级 `大数据2401`，已写入 `paper/paper.qmd` 副标题并重新生成 `paper/paper.html`、`paper/paper.pdf` 与幻灯片。
+- 待办：最终提交 ZIP 按“题号+学号”命名为 `C05_302024562045.zip`；按学生要求暂未生成，待最终提交前按 README 复现清单与本节内容打包。
 - 提醒成员 B：`docs/checkpoint/week1_experiment_summary.md` 中“待 `member-a` 合并”已由 A 补记合并完成；B 的个人贡献草稿中“第二周提交待补齐”可在最终提交前按 git log 复核。
