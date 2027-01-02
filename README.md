@@ -14,7 +14,7 @@
 - 代码：`src/randomized_svd.py`、`src/exact_svd.py`、`src/check_data_baseline.py`、`src/run_member_b_experiments.py`、`run_lab.py`
 - 测试：`tests/`（18 项 `unittest` 全部通过）
 - 输出：`output/`（`results.csv`、`summary.csv`、`detail.csv`、`protocol.json`、`experiment_full_log.csv`、`compare.png`）、`evidence.csv`
-- Slides：`docs/slides/C05_Final_Presentation.pptx` / `.pdf`（12 页合并稿）、`C05_Member_A_Algorithm.*`（6 页）、`C05_Member_B_Experiments.*`（6 页，B 原始文件）
+- Slides：`docs/slides/C05_Final_Presentation.html`（12 页 1920×1080 HTML 源稿）、`C05_Final_Presentation.pdf` / `.pptx`（由 HTML 导出）、`C05_Member_A_Algorithm.*`（6 页）、`C05_Member_B_Experiments.*`（6 页，B 原始文件）
 - 答辩：`docs/slides/defense_90s_final.md`
 - 检查记录：`docs/checkpoint/`
 
@@ -28,6 +28,7 @@ python -m jupyter nbconvert --to notebook --execute lab.ipynb --inplace
 python run_lab.py
 python docs/build_paper_preview.py        # 无 Quarto 时用 pandoc + 无头浏览器生成 HTML/PDF
 python docs/slides/build_member_a_slides.py --export
+python docs/slides/export_html_deck.py --pdf --pptx   # 由 HTML 源稿导出最终 PDF / PPTX
 ```
 
 > 数据 `data.npz` 为课程自制模拟数据（固定随机源 1701），SHA-256 `e19f221307fc3b9e3280ca887e4b47f4e5d152bf91d0365b9c709d9be52e6e25`，全程只读未修改。
