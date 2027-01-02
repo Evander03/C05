@@ -467,7 +467,7 @@ def add_a_slides(prs, chart_a02, chart_a04):
     cards = [
         ("01 · 代码与测试", "18/18 unittest 通过", "• randomized_svd 每轮调用 power_iteration_step\n• 合并后 B 脚本自动调用 A 实现，12 组在线断言通过\n• results/summary/detail 与原记录字节一致\n• 18 项（A 8 + B 10）约 0.5 s 全过", "teal"),
         ("02 · 论文与图表", "正文约 3386 汉字", "• paper.qmd 整合 A 算法章节 + B 实验章节\n• 图 1 + 表 1（4 档 12 轮实验）\n• 3 项 DOI 可定位参考文献；无模板占位符\n• paper.html / paper.pdf 已生成并检查相对路径", "navy"),
-        ("03 · 复现与交付", "11 个代码格无错误", "• lab.ipynb 从零执行并保存输出；run_lab.py 一致\n• data.npz 未改动；output/ 全套产物齐全\n• evidence.csv 六列 6 条记录完整\n• 提交包：C05_学号待填.zip（论文 PDF、Notebook、数据、output、代码、Slides）", "vermilion"),
+        ("03 · 复现与交付", "11 个代码格无错误", "• lab.ipynb 从零执行并保存输出；run_lab.py 一致\n• data.npz 未改动；output/ 全套产物齐全\n• evidence.csv 六列 6 条记录完整\n• 提交包：C05_302024562045.zip（论文 PDF、Notebook、数据、output、代码、Slides）", "vermilion"),
     ]
     for i, (tag, head, desc, ac) in enumerate(cards):
         box = mb.grid_box(1 + i * 4, 4, Y_TOP + 0.06, 3.42)
