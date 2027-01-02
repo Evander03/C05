@@ -2,10 +2,10 @@
 import matplotlib
 matplotlib.use("Agg")
 # 学生修改 ① 运行前先猜，猜错同样有价值。
-prediction = ""
-why = ""
+prediction = "把幂迭代次数从 0 提到 3，随机 SVD（A）相对精确截断（B）的误差差距会先快速缩小、再逐渐变平：0→1 的改善最明显，之后每多一轮幂迭代的收益越来越小；A 的误差不会低于同秩最优的 B；同时各轮种子之间的波动会随幂迭代次数增加而明显收窄。"
+why = "X 的 120 个非零奇异值按 j^-0.65 衰减，第 10 与第 11 个奇异值很接近（比值约 0.94）。不做幂迭代时，仅有的 15 个随机方向容易混入第 11 层之后的尾部能量；每做一次 X(XᵀQ) 相当于把奇异值提升到 2v+1 次方，尾部的相对权重按 0.94^(2v+1) 被压低，所以前几轮改善大；但误差存在 Eckart–Young 下界 0.521607，越接近下界可改进的空间越小，因而后期收益递减。"
 # 学生修改 ② 第一次保留 None。第二次把 None 改为 2 或 4，写明理由。
-extra = None
+extra = 2  # 自选 extra=2：v=1 时部分种子误差比仍略高于 1.01，v=3 已非常接近下界，补 v=2 能看清 1→3 的过渡拐点
 code='C05'
 factor='幂迭代次数'
 metric='相对 Frobenius 误差'
@@ -50,8 +50,8 @@ out=Path('output')
 out.mkdir(exist_ok=True)
 
 def student(X,Q):
-    # TODO 学生实现 | 用两个矩阵乘法完成幂迭代的一步，避免生成 n×n 方阵
-    return None
+    # 两次矩阵乘法完成幂迭代一步：先算 X.T @ Q (240×15)，再左乘 X 得 (180×15)，不生成 180×180 的 X @ X.T
+    return X @ (X.T @ Q)
 
 used_demo=False
 def experiment(v,s):
@@ -120,11 +120,23 @@ one=detail[(detail.value==focus)&(detail.seed==17)]
 print('误差比的最大值、最小值及均值')
 display(detail.groupby('value').a.agg(['max','min','mean']))
 
-# 我的额外核验。不要覆盖原始数据。
-# 用一个具体数值、反例或原文位置说明自己核验了什么。
+# 我的额外核验：核对两种乘法次序等价性，并统计中间矩阵规模（对应 evidence.csv 第 1 条 / src/randomized_svd.py）
+G0 = np.random.default_rng(17).normal(size=(X.shape[1], 15))
+Q0, _ = np.linalg.qr(X @ G0, mode='reduced')
+P_student = student(X, Q0)
+P_naive = (X @ X.T) @ Q0
+Z_check = X.T @ Q0
+print('student 输出形状', P_student.shape, '| 先算 X.T @ Q 的中间形状', Z_check.shape, '元素数', Z_check.size)
+print('显式 X @ X.T 形状', (X @ X.T).shape, '元素数', (X @ X.T).size, '→ 中间存储比', (X @ X.T).size / Z_check.size)
+print('两种次序最大绝对差', float(np.max(np.abs(P_student - P_naive))), '相对 Frobenius 差', float(np.linalg.norm(P_student - P_naive) / np.linalg.norm(P_naive)))
+assert P_student.shape == (180, 15)
+assert np.linalg.norm(P_student - P_naive) / np.linalg.norm(P_naive) < 1e-14
+from src.randomized_svd import power_iteration_step
+assert np.allclose(power_iteration_step(X, Q0), P_student, rtol=0, atol=1e-14)
+print('src.randomized_svd.power_iteration_step 与 student 结果一致')
 
-observation = ""
-limit_of_claim = ""
+observation = "在 180×240 模拟矩阵（B 恒为 0.521607）上，幂迭代次数 0、1、2、3 对应的 A 三轮均值依次为 0.645805、0.529144、0.522551、0.521785，三轮标准差从 0.040856 降到 0.000126。最突出的是 v=0、seed=43：误差比 1.328128（A=0.692761），而无幂迭代的 seed=29 误差比只有 1.185516；自选档 v=2 时三轮误差比最大仅 1.002947，各轮的基正交性误差均小于 2.0e-15。"
+limit_of_claim = "结论只适用于固定随机源 1701 生成的这一张 180×240 模拟幂律谱矩阵和 3 个投影种子，不能外推到真实数据或衰减更慢的奇异值谱；这 3 个种子只是同一矩阵上随机投影方向的重复，不是 3 个独立总体样本，标准差不能当作置信区间；此外整体 Frobenius 误差接近最优，也不等于截断边界处（第 10 与第 11）奇异方向已经完全对齐。"
 
 res.to_csv(out/'results.csv',index=False,encoding='utf-8-sig')
 detail.to_csv(out/'detail.csv',index=False,encoding='utf-8-sig')
