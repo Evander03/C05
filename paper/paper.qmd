@@ -70,7 +70,7 @@ format:
 
 $$E_{\mathrm{opt}}=\frac{\|X-X_{10}^*\|_F}{\|X\|_F}=\frac{\sqrt{\sum_{j=11}^{180}\sigma_j^2}}{\sqrt{\sum_{j=1}^{180}\sigma_j^2}}=0.521606620621,$$
 
-对应前 10 层能量保留率 $\eta_{10}=1-E_{\mathrm{opt}}^2=72.79\%$。路线 A 为随机 SVD，两条路线在同一 $X$、同一分母 $\|X\|_F$ 下逐轮配对比较。
+对应前 10 层能量保留率 $\eta_{10}=1-E_{\mathrm{opt}}^2=72.79\%$。路线 A 为随机 SVD，两条路线在同一 $X$、同一分母 $\|X\|_F$ 下逐轮配对比较。本题为固定模拟矩阵上的确定性算法比较，不设训练/测试划分；主要风险是单一模拟谱形与仅 3 个投影种子，不能外推到真实数据。
 
 ## 3　伪代码与关键实现
 
@@ -118,9 +118,9 @@ $$E_{\mathrm{opt}}=\frac{\|X-X_{10}^*\|_F}{\|X\|_F}=\frac{\sqrt{\sum_{j=11}^{180
 
 ## 图 1　图题与解读
 
-![图 1：180×240 模拟可控谱矩阵下随机 SVD（A）与精确截断 SVD（B）的相对 Frobenius 误差随幂迭代次数变化曲线](../output/compare.png)
+![图 1：180×240 模拟矩阵下随机 SVD（A，青绿色实线/散点）与精确截断 SVD（B，橙红虚线，最优下界 0.5216）对比；横轴为幂迭代次数 v（括号为主矩阵乘法次数 2+2v，无量纲），纵轴为相对 Frobenius 误差（无量纲）](../output/compare.png)
 
-**解读**：横轴为幂迭代次数 $v\in\{0,1,2,3\}$（无量纲，括号内标明主矩阵乘法次数 $2+2v$，其中 $v=2$ 为自选档）；纵轴为相对 Frobenius 误差 $\|X-\widehat X_{10}\|_F/\|X\|_F$（无量纲）。青绿色实线与圆点为路线 A（随机 SVD，$k=10,p=5,\ell=15$）在三轮种子上的均值，半透明散点为各单次运行；橙红色虚线为路线 B 的精确最优下界 $E_{\mathrm{opt}}=0.5216$；右上插图为 $v=1,2,3$ 的局部放大。最值得注意的两组数值：（1）$v$ 从 0 增至 1 时，A 的均值误差从 0.6458 骤降至 0.5291（误差比由 1.2381× 降至 1.0144×），$v=0$ 处最高散点 0.6928（seed=43）显示无幂迭代时波动很大；（2）插图中自选档 $v=2$ 的均值 0.5226（1.0018×）已紧贴下界，$v=3$ 的 0.5218（1.0003×）仅再收窄 0.15 个百分点。
+**解读**：$v=2$ 为自选档。青绿色实线与圆点为路线 A（随机 SVD，$k=10,p=5,\ell=15$）在三轮种子上的均值，半透明散点为各单次运行；橙红色虚线为路线 B 的精确最优下界 $E_{\mathrm{opt}}=0.5216$；右上插图为 $v=1,2,3$ 的局部放大。最值得注意的两组数值：（1）$v$ 从 0 增至 1 时，A 的均值误差从 0.6458 骤降至 0.5291（误差比由 1.2381× 降至 1.0144×），$v=0$ 处最高散点 0.6928（seed=43）显示无幂迭代时波动很大；（2）插图中自选档 $v=2$ 的均值 0.5226（1.0018×）已紧贴下界，$v=3$ 的 0.5218（1.0003×）仅再收窄 0.15 个百分点。
 
 ## 表 1　结果和证据
 
@@ -164,7 +164,7 @@ $$E_{\mathrm{opt}}=\frac{\|X-X_{10}^*\|_F}{\|X\|_F}=\frac{\sqrt{\sum_{j=11}^{180
 
 ## 附录　复现与工具说明
 
-- **运行环境**：正式 12 轮与图表由成员 B 在 Windows 10、Python 3.10.10、NumPy 2.2.6、SciPy 1.15.3、Pandas 2.3.3、Matplotlib 3.10.8、scikit-learn 1.7.2 下单线程生成。成员 A 在 Python 3.13.9、NumPy 2.2.6、SciPy 1.17.0、Pandas 2.3.3、Matplotlib 3.10.8、scikit-learn 1.8.0 下重跑 `lab.ipynb`、`run_lab.py` 与 `src.run_member_b_experiments`，12 行 A 列数值与 `output/results.csv` 一致，B 基准只在 $10^{-15}$ 量级有末位差异；`results.csv`、`summary.csv`、`detail.csv` 与原提交逐字节一致。为保持耗时与版本记录一致，`output/protocol.json` 与 `output/experiment_full_log.csv` 保留原始正式运行版本（其 `rsvd_source` 为合并前等价协议实现）；合并后重跑自动调用 `src.randomized_svd.randomized_svd` 并通过 12 组在线断言（重构矩阵最大差小于 $10^{-12}$）。
+- **运行环境**：正式 12 轮与图表由成员 B 在 Windows 10、Python 3.10.10、NumPy 2.2.6、SciPy 1.15.3、Pandas 2.3.3、Matplotlib 3.10.8、scikit-learn 1.7.2 下单线程生成。成员 A 在 Python 3.13.9、NumPy 2.2.6、SciPy 1.17.0、Pandas 2.3.3、Matplotlib 3.10.8、scikit-learn 1.8.0 下重跑 `src.run_member_b_experiments` 时，`results.csv`、`summary.csv`、`detail.csv` 与原提交逐字节一致；重跑 `lab.ipynb`、`run_lab.py` 时 12 行 A 列数值与原结果一致，B 基准仅在 $10^{-15}$ 量级有末位差异（SVD 调用路径不同）。为保持耗时与版本记录一致，`output/protocol.json` 与 `output/experiment_full_log.csv` 保留原始正式运行版本（其 `rsvd_source` 为合并前等价协议实现）；合并后重跑自动调用 `src.randomized_svd.randomized_svd` 并通过 12 组在线断言（重构矩阵最大差小于 $10^{-12}$）。
 - **数据与关键输出**：`data.npz`（SHA-256 `e19f221307fc3b9e3280ca887e4b47f4e5d152bf91d0365b9c709d9be52e6e25`，全程只读未改）、`output/results.csv`、`output/summary.csv`、`output/detail.csv`、`output/protocol.json`、`output/experiment_full_log.csv`、`output/compare.png`、`evidence.csv`、已保存运行输出的 `lab.ipynb`。
 - **复现顺序**：`python -B -m src.check_data_baseline` → `python -B -m src.run_member_b_experiments` → `python -B -m unittest discover -s tests -p "test_*.py" -v`（18 项全部通过）→ `python -m jupyter nbconvert --to notebook --execute lab.ipynb --inplace`（11 个代码格无错误）→ `python run_lab.py`。
 - **AI 工具使用披露**：本作业在代码实现、单元测试补充、Notebook 协议填写、论文排版与数值一致性检查中使用 AI 编程/写作助手（Cherry Studio Agent）辅助；所有预测、运行、数值核对、结论判断与文献定位均由本人执行代码或阅读确认。**采纳的建议**：AI 建议将幂迭代封装为 `power_iteration_step(X, Q)` 并由 `randomized_svd` 调用，本人用两种乘法次序实测相对差 $2.91\times10^{-16}$、18 项测试通过后采纳；**否决的建议**：示范回退写法 `(X @ X.T) @ Q` 会显式生成 $180\times180$ 中间矩阵（32,400 个数，9 倍存储），本人核对形状与元素数后否决，仅保留作单元测试等价性对照。
