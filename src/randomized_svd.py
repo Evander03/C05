@@ -8,6 +8,45 @@ This module implements randomized SVD with optional power iterations.
 import numpy as np
 
 
+def power_iteration_step(X, Q):
+    """
+    Perform one power-iteration step ``Y = X @ (X.T @ Q)``.
+
+    The product is evaluated as two matrix multiplications so that the
+    Gram matrix ``X @ X.T`` (shape m x m) is never formed explicitly.
+
+    For the C05 setting (X: 180 x 240, Q: 180 x 15, ell = 15):
+      1) ``Z = X.T @ Q`` -> shape (240, 15), 3,600 intermediate entries;
+      2) ``P = X @ Z``   -> shape (180, 15), 2,700 output entries.
+    Forming ``X @ X.T`` instead would materialize a 180 x 180 matrix with
+    32,400 entries, so the intermediate storage here is 1/9 of that.
+
+    Both multiplications cost O(m * n * ell); the matrix X is read twice
+    (once as X.T and once as X) per power iteration.
+
+    Parameters
+    ----------
+    X : ndarray, shape (m, n)
+        Input matrix.
+    Q : ndarray, shape (m, ell)
+        Orthonormal sketch basis.
+
+    Returns
+    -------
+    ndarray, shape (m, ell)
+        ``X @ (X.T @ Q)``, to be re-orthonormalized with QR afterwards.
+    """
+    if getattr(X, "ndim", None) != 2 or getattr(Q, "ndim", None) != 2:
+        raise ValueError("X and Q must be 2D matrices.")
+    if X.shape[0] != Q.shape[0]:
+        raise ValueError(
+            "Row dimensions must match: X.shape[0] must equal Q.shape[0]."
+        )
+
+    Z = X.T @ Q
+    return X @ Z
+
+
 def randomized_svd(
     X,
     k=10,
@@ -89,9 +128,11 @@ def randomized_svd(
     Q, _ = np.linalg.qr(Y, mode="reduced")
 
     # 6. Power iterations
-    # Use X @ (X.T @ Q) instead of explicitly forming X @ X.T
+    # Use X @ (X.T @ Q) instead of explicitly forming X @ X.T.
+    # power_iteration_step() performs the two-multiplication order and is
+    # covered by tests/test_randomized_svd.py.
     for _ in range(n_iter):
-        Q = X @ (X.T @ Q)
+        Q = power_iteration_step(X, Q)
 
         # Re-orthogonalize after each iteration
         Q, _ = np.linalg.qr(Q, mode="reduced")
